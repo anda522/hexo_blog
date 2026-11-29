@@ -3,15 +3,18 @@ menu:
   Index:
     url: /
     icon: fa-home
-  Tags:
-    url: /tags
-    icon: fa-tags
-  Categories:
-    url: /categories
-    icon: fa-bookmark
-  Archives:
-    url: /archives
-    icon: fa-archive
+  Overview:
+    icon: fa-th
+    children:
+      - name: 标签
+        url: /tags
+        icon: fa-tags
+      - name: 分类
+        url: /categories
+        icon: fa-bookmark
+      - name: 历程
+        url: /archives
+        icon: fa-archive
   Friends:
     url: /friends
     icon: fa-address-book
@@ -21,6 +24,9 @@ menu:
   Contact:
     url: /contact
     icon: fa-comments
+  Profile:
+    url: https://profile.wyqz.top
+    icon: fa-user
 
 
 

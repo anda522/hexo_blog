@@ -17,17 +17,44 @@
     <%
         var menuMap = new Map();
         menuMap.set("Index", "首页");
-        menuMap.set("Tags", "标签");
-        menuMap.set("Categories", "分类");
-        menuMap.set("Archives", "历程");
+        menuMap.set("Overview", "概览");
         menuMap.set("About", "知悉");
         menuMap.set("Friends", "友链");
         menuMap.set("Contact", "微语");
-        menuMap.set("knowme", "了解我");
+        menuMap.set("Profile", "关于我");
+
+        var menuLabel = function (key) {
+            return (config.language === 'zh-CN' && menuMap.has(key)) ? menuMap.get(key) : key;
+        };
     %>
 
     <ul class="menu-list mobile-menu-list">
         <% Object.keys(theme.menu).forEach(function(key) { %>
+            <% if (theme.menu[key].children) { %>
+        <li class="mobile-nav-group">
+            <details>
+                <summary class="waves-effect waves-light">
+                    <% if (theme.menu[key].icon && theme.menu[key].icon.length > 0) { %>
+                    <i class="fa fa-fw <%- theme.menu[key].icon %>"></i>
+                    <% } else { %>
+                    <i class="fa fa-fw fa-link"></i>
+                    <% } %>
+                    <%- menuLabel(key) %>
+                    <i class="fa fa-angle-right mobile-group-caret"></i>
+                </summary>
+                <ul class="mobile-group-panel">
+                    <% theme.menu[key].children.forEach(function(child) { %>
+                    <li>
+                        <a href="<%- child.url %>" class="waves-effect waves-light">
+                            <i class="fa fa-fw <%- child.icon %>"></i>
+                            <%- child.name %>
+                        </a>
+                    </li>
+                    <% }); %>
+                </ul>
+            </details>
+        </li>
+            <% } else { %>
         <li>
             <a href="<%- theme.menu[key].url %>" class="waves-effect waves-light">
                 <% if (theme.menu[key].icon && theme.menu[key].icon.length > 0) { %>
@@ -35,9 +62,10 @@
                 <% } else { %>
                 <i class="fa fa-fw fa-link"></i>
                 <% } %>
-                <%- (config.language === 'zh-CN' && menuMap.has(key)) ? menuMap.get(key) : key %>
+                <%- menuLabel(key) %>
             </a>
         </li>
+            <% } %>
         <% }); %>
         <% if (theme.githubLink && theme.githubLink.enable) { %>
         <li><div class="divider"></div></li>
