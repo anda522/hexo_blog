@@ -114,18 +114,27 @@ header .nav-group-panel a span {
 /* 移动端「概览」折叠分组 */
 header .side-nav .mobile-nav-group {
     padding: 0 !important;
-    margin-left: 0 !important;
+    margin-left: -15px !important;
 }
 
 header .side-nav .mobile-nav-group summary {
-    display: flex;
-    align-items: center;
+    position: relative;
+    display: block;
     height: 50px;
     line-height: 50px;
-    padding: 0 15px;
+    padding: 0 32px;
+    font-size: 14px;
+    font-weight: 500;
     color: #34495e !important;
     cursor: pointer;
     list-style: none;
+}
+
+header .side-nav .mobile-nav-group summary > i:first-child {
+    float: left;
+    height: 48px;
+    line-height: 48px;
+    margin: 0 32px 0 8px;
 }
 
 header .side-nav .mobile-nav-group summary::-webkit-details-marker {
@@ -133,7 +142,12 @@ header .side-nav .mobile-nav-group summary::-webkit-details-marker {
 }
 
 header .side-nav .mobile-nav-group .mobile-group-caret {
-    margin-left: auto;
+    position: absolute;
+    top: 0;
+    right: 32px;
+    height: 50px;
+    line-height: 50px;
+    margin-left: 0;
     transition: transform 0.2s ease;
 }
 
@@ -146,6 +160,11 @@ header .side-nav .mobile-group-panel {
     padding: 0 0 6px 0;
 }
 
+header .side-nav .menu-list .mobile-group-panel li {
+    margin-left: 0;
+    padding: 0;
+}
+
 header .side-nav .mobile-group-panel a {
-    padding-left: 38px;
+    padding-left: 47px;
 }

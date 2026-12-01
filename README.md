@@ -10,28 +10,38 @@
 
 在开始之前，确保你的系统已经安装了 Node.js 和 Git。
 
-- **Node.js**: [下载地址](https://nodejs.org/)，注意安装20.x版本，高版本可能存在不兼容问题。
+- **Node.js**: [下载地址](https://nodejs.org/)。本项目使用 Hexo 8.1.2，要求 Node.js `>=20.19.0`。建议优先选择仍在维护的 LTS 版本（如 22.x、24.x）；依赖未声明版本上限，但如果使用非 LTS 版本遇到兼容问题，可切回 LTS。
 
-然后配置镜像地址，使用 `npm config set registry http://mirrors.cloud.tencent.com/npm/` 命令配置腾讯云镜像地址。
+然后配置镜像地址，使用 `npm config set registry https://mirrors.cloud.tencent.com/npm/` 命令配置腾讯云镜像地址。
 
-- **Git**
+- **Git**: [下载地址](https://git-scm.com/downloads)
 
 ### 2. 安装 Hexo
 
-在终端中运行以下命令来全局安装 Hexo：
+如果需要在任意目录直接使用 `hexo` 命令，可以全局安装 Hexo CLI：
 
 ```bash
-npm install -g hexo
+npm install -g hexo-cli
 ```
+
+项目依赖中已经包含 `hexo` 和 `hexo-cli`，完成第 4 步后也可以使用 `npx hexo <command>` 调用与项目一致的版本。
 
 ### 3. 克隆本仓库
 
-将本仓库克隆到本地：
+将本仓库克隆到本地（文章目录 `source/_posts` 是子仓库，需一并拉取）：
 
 ```bash
-git clone https://github.com/anda522/hexo_blog.git
+git clone --recurse-submodules https://github.com/anda522/hexo_blog.git
 ```
 然后进入该仓库目录。
+
+如果之前已经克隆过仓库但没有初始化子仓库，执行：
+
+```bash
+git submodule update --init --recursive
+```
+
+> 注意：`source/_posts` 对应的远程仓库可能已私有化，其他人可能无法拉取。遇到拉取失败时，可以删除根目录下的 `.gitmodules` 文件，并删除已有的 `source/_posts` 子仓库目录（包括其中的 `.git` 文件），然后新建一个普通的 `source/_posts` 文件夹，再继续创建文章。若要把这个改动提交到仓库，还需要执行 `git rm --cached source/_posts` 后重新添加该目录。
 
 ### 4. 安装依赖
 
@@ -65,7 +75,9 @@ hexo new post "文章标题"
 
 ### 2. 添加水印
 
-根目录下的 `watermark.py` 文件用于给文章中的图片添加水印。你可以使用以下命令为文章添加水印：
+根目录下的 `watermark.py` 文件用于给文章中的图片添加水印，运行前需要安装 `Pillow`（例如 `pip install Pillow`）。在 Windows 上如果 `python` 命令不可用，可改用 `py`。
+
+`postname` 对应 `source/_posts/<postname>` 目录。你可以使用以下命令为文章添加水印：
 
 - 为单篇文章添加水印：
 
@@ -88,8 +100,6 @@ hexo new post "文章标题"
 
 
 ## 常用命令
-
-以下是一些常用的 Hexo 命令：
 
 - **启动本地服务器**：通过 `http://localhost:4000` 访问博客。
 
